@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAZA Wallet</title>
+<style>
+  :root { --bg: #0f1419; --surface: #1a2332; --accent: #e8a838; --text: #e8eaed; --muted: #8b9bb4; --danger: #e85d3a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 360px; min-height: 480px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+  .nav { display: flex; border-bottom: 1px solid #2a3444; }
+  .nav button { flex: 1; background: none; border: none; color: var(--muted); padding: 12px 0; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .nav button.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .view { padding: 20px; display: none; }
+  .view.active { display: block; }
+  .balance { font-size: 32px; font-weight: 700; text-align: center; margin: 30px 0; color: var(--accent); }
+  .label { color: var(--muted); font-size: 11px; text-transform: uppercase; margin-bottom: 6px; }
+  input, button.action { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #2a3444; background: var(--surface); color: var(--text); font-size: 14px; margin-bottom: 12px; }
+  button.action { background: var(--accent); color: #0f1419; border: none; font-weight: 600; cursor: pointer; }
+  button.action:disabled { opacity: 0.5; cursor: not-allowed; }
+  .status { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .locked-overlay { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
+  .locked-overlay.hidden { display: none; }
+  .history-item { padding: 10px 0; border-bottom: 1px solid #2a3444; display: flex; justify-content: space-between; }
+  .qr-box { text-align: center; margin: 20px 0; padding: 16px; background: #fff; border-radius: 8px; }
+  .qr-box img { max-width: 180px; }
+</style>
+</head>
+<body>
+<div id="locked" class="locked-overlay">
+  <div class="label" id="vault-mode-label">MAZA Wallet Locked</div>
+  <input type="password" id="unlock-pw" placeholder="Enter password" style="width:240px">
+  <input type="password" id="confirm-pw" placeholder="Confirm password" style="width:240px;display:none">
+  <textarea id="import-mnemonic" placeholder="Or paste 12-word mnemonic to import" style="width:240px;height:60px;background:var(--surface);color:var(--text);border:1px solid #2a3444;border-radius:6px;padding:8px;font-size:12px;resize:none;display:none;margin-bottom:8px"></textarea>
+  <button class="action" id="unlock-btn" style="width:240px">Unlock</button>
+  <button class="action" id="create-btn" style="width:240px;margin-top:8px;background:#2a3444;color:var(--text)">Create New Wallet</button>
+  <div id="unlock-status" class="status"></div>
+</div>
+
+<div class="nav">
+  <button data-view="balance" class="active">Balance</button>
+  <button data-view="receive">Receive</button>
+  <button data-view="send">Send</button>
+  <button data-view="history">History</button>
+</div>
+
+<div id="view-balance" class="view active">
+  <div class="label">Total Balance</div>
+  <div class="balance" id="balance-display">— MAZA</div>
+  <div class="status" id="sync-status">Connecting…</div>
+</div>
+
+<div id="view-receive" class="view">
+  <div class="label">Your Address</div>
+  <input id="recv-addr" readonly>
+  <div class="qr-box"><img id="qr-img" alt="QR"></div>
+</div>
+
+<div id="view-send" class="view">
+  <div class="label">To Address</div>
+  <input id="send-to" placeholder="M…">
+  <div class="label">Amount (MAZA)</div>
+  <input id="send-amt" type="number" step="0.00000001" placeholder="0.00">
+  <button class="action" id="send-btn">Send</button>
+  <div id="send-status" class="status"></div>
+</div>
+
+<div id="view-history" class="view">
+  <div class="label">Recent Transactions</div>
+  <div id="history-list"></div>
+</div>
+
+<script src="dist/maza-sdk.js"></script>
+<script src="dist/rot-client.js"></script>
+<script src="dist/popup.js"></script>
+</body>
+</html>

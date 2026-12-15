@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "MAZA Wallet",
+  "version": "0.1.0",
+  "description": "MAZA coin browser wallet with ROT state sync and encrypted seed vault.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": {
+    "service_worker": "dist/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
